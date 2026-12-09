@@ -202,3 +202,119 @@ Dataset for all three: [Superstore dataset (Kaggle)](https://www.kaggle.com/data
   1. 1NF: All columns are atomic. There are no repeating groups such as product1, product2. Items live in rows of order_items.
   2. 2NF: order_items has the composite key (order_id, product_id). Its non-key columns, quantity and unit_price, depend on the whole key. Product attributes such as name and category live in products, since they depend only on product_id.
   3. 3NF: No non-key column depends on another non-key column.
+ 
+**Project 2: Star Schema Design for Retail Sales**
+- Dataset: [Superstore dataset (Kaggle)](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final).
+- Defined the business process and grain (one row per order line).
+- Designed a Sales fact table with measures (sales, quantity, profit).
+- Designed Customer, Product, Date and Region dimensions and identified SCD needs for Customer.
+- Mapped source columns from the raw file to the fact and dimension tables.
+- Deliverable: star schema diagram, table DDL and mapping document.
+- Repository: `https://github.com/NischalPaliwal/CLE-Progress/Data_Modeling`
+
+**Project 3: Implement SCD Type 2 for the Customer Dimension**
+- Dataset: [Superstore dataset (Kaggle)](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final).
+- Added effective date, end date and current-flag columns to the Customer dimension and loaded the initial data.
+- Simulated an attribute change (for example, a customer segment change).
+- Applied MERGE-based SCD2 logic and validated historical and current records.
+- Deliverable: updated dimension table, validation queries and a short explanation.
+- Repository: `https://github.com/NischalPaliwal/CLE-Progress/Data_Modeling`
+
+---
+
+## 4. Python & PySpark
+
+### 4.1 Topics
+
+| # | Level | Topic | Key concepts |
+| :-: | :-- | :-- | :-- |
+| 1 | Basic | Python Fundamentals | Variables, data types, operators, control flow (if/else, loops) |
+| 2 | Basic | Functions & Exceptions | Functions, modules, try/except |
+| 3 | Basic | Data Structures | Lists, dicts, tuples, sets, comprehensions |
+| 4 | Intermediate | Spark Fundamentals | Driver, executor, cluster manager, jobs/stages/tasks |
+| 5 | Intermediate | PySpark Basics | SparkSession, reading/writing CSV/JSON/Parquet/Delta |
+| 6 | Intermediate | PySpark DataFrame API | select, filter, withColumn, groupBy, agg, join |
+| 7 | Intermediate | Transformations vs Actions | Lazy evaluation, narrow vs wide transformations |
+| 8 | Intermediate | Schema Handling | StructType/StructField, schema inference vs explicit schema |
+| 9 | Advanced | Delta Lake with PySpark | MERGE (upsert), UPDATE, DELETE, time travel |
+| 10 | Advanced | Delta Table Maintenance | OPTIMIZE, ZORDER, VACUUM |
+| 11 | Advanced | Performance Tuning | Partitioning, caching, broadcast joins, data skew |
+| 12 | Advanced | UDFs | UDFs vs built-in functions, pandas UDFs |
+| 13 | Advanced | Structured Streaming | Streaming basics, Auto Loader, triggers, checkpointing |
+| 14 | Advanced | Metadata-driven Notebooks | Parameterizing notebooks with widgets/config tables |
+
+### 4.2 Hands-on Projects
+
+**Project 1: Bronze-to-Silver PySpark Pipeline**
+- Dataset: [Superstore dataset (Kaggle)](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final).
+- Read the raw Superstore CSV into a PySpark DataFrame with an explicit schema.
+- Wrote the data unmodified as a Bronze Delta table.
+- Cleaned and standardized the data (nulls, data types, duplicates) for the Silver layer and wrote it as a Silver Delta table.
+- Validated row counts and data quality between layers.
+- Deliverable: PySpark notebook, Bronze/Silver Delta tables and a validation summary.
+- Repository: `https://github.com/NischalPaliwal/CLE-Progress`
+
+**Project 2: Delta MERGE Upsert in PySpark**
+- Dataset: [Superstore dataset (Kaggle)](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final).
+- Loaded the Silver Delta table from the previous project.
+- Created a small changes dataset simulating new and updated records.
+- Used `DeltaTable.merge()` to upsert the changes.
+- Validated row counts, duplicates and updated values.
+- Queried table history using `DESCRIBE HISTORY` and time travel.
+- Deliverable: notebook, before/after row counts and a short explanation.
+- Repository: `https://github.com/NischalPaliwal/CLE-Progress`
+
+---
+
+## 5. Databricks
+
+### 5.1 Topics
+
+| # | Level | Topic | Key concepts |
+| :-: | :-- | :-- | :-- |
+| 1 | Basic | Databricks Fundamentals | Workspace, clusters, notebooks, DBFS overview |
+| 2 | Basic | Clusters | Cluster types, autoscaling, cluster policies (concept) |
+| 3 | Basic | Delta Lake Basics | ACID transactions on the lake, transaction log |
+| 4 | Basic | Storage Access | Mounting ADLS (legacy) vs Unity Catalog external locations |
+| 5 | Intermediate | Unity Catalog | Metastore > Catalog > Schema > Table hierarchy, governance model |
+| 6 | Intermediate | Delta Table Operations | CREATE, MERGE, UPDATE, DELETE, time travel |
+| 7 | Intermediate | Databricks Jobs & Workflows | Task dependencies, scheduling, parameters |
+| 8 | Intermediate | Notebook Best Practices | Widgets, %run vs %pip, modular notebook design |
+| 9 | Advanced | Medallion Architecture | End-to-end Bronze/Silver/Gold implementation patterns |
+| 10 | Advanced | Delta Live Tables / Lakeflow | Declarative pipelines, expectations (data quality) |
+| 11 | Advanced | Performance Tuning | OPTIMIZE, Z-Ordering, Liquid Clustering, partition pruning |
+| 12 | Advanced | Auto Loader & Streaming | Incremental file ingestion, checkpointing, schema evolution |
+| 13 | Advanced | CI/CD for Databricks | Databricks Repos, Databricks Asset Bundles (DABs) |
+| 14 | Advanced | Databricks SQL | SQL warehouses, dashboards, queries on Gold tables |
+| 15 | Advanced | Cost & Governance | Cluster policies, job vs all-purpose cost, audit logs |
+
+### 5.2 Hands-on Projects
+
+**Project 1: Medallion Pipeline in Databricks with Unity Catalog**
+- Dataset: [Superstore dataset (Kaggle)](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final).
+- Created a catalog and schema in Unity Catalog.
+- Ingested the Superstore CSV into a Bronze Delta table.
+- Cleaned and transformed the data into a Silver Delta table (nulls, data types, duplicates).
+- Aggregated into a Gold table (for example, a sales summary by region/category) using `MERGE` for incremental loads.
+- Registered all tables under the catalog/schema with clear naming.
+- Deliverable: 3 notebooks (Bronze/Silver/Gold), Unity Catalog tables and a short write-up.
+- Repository: `https://github.com/NischalPaliwal/CLE-Progress`
+
+**Project 2: Orchestration with Databricks Workflows**
+- Created a Databricks Job with 3 tasks (Bronze, Silver, Gold notebooks).
+- Set task dependencies so each stage runs only after the previous one succeeds.
+- Parameterized the job (for example, the input file path) using widgets.
+- Added a schedule trigger.
+- Ran the job and reviewed the run history and logs.
+- Deliverable: job configuration screenshot, run history and a short summary.
+- Repository: `https://github.com/NischalPaliwal/CLE-Progress`
+- Image:
+  <img width="1670" height="868" alt="Screenshot 2026-12-09 131520" src="https://github.com/user-attachments/assets/684d6951-3b55-4619-ab9f-b424ff8dac39" />
+
+**Project 3: Performance Tuning: OPTIMIZE & Z-Order**
+- Recorded baseline query performance on the Gold table (a filter on region/category).
+- Ran `OPTIMIZE` with `ZORDER BY` on the relevant columns.
+- Re-ran the same query and compared execution time.
+- Documented the before/after performance difference.
+- Deliverable: notebook with before/after timings and a short explanation.
+- Repository: `https://github.com/NischalPaliwal/CLE-Progress`
